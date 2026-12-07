@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090a0d">
+<meta name="description" content="KymCraft — український Minecraft гріферський сервер. Приєднуйся до гри!">
+<title>KymCraft — Гріферський сервер Minecraft</title>
+<style>
+:root{--bg:#090a0d;--panel:#121419;--panel2:#191c22;--red:#ed3434;--red2:#a91620;--white:#f5f5f5;--muted:#a4a6ad;--line:#ffffff18}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;opacity:.17;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:42px 42px}
+a{color:inherit;text-decoration:none}.wrap{width:min(1140px,calc(100% - 36px));margin:auto}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);background:#090a0deF;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:1000;letter-spacing:2px;font-size:21px}.logo{width:44px;height:44px;display:grid;place-items:center;background:linear-gradient(145deg,#ff4b42,#8f101a);border-radius:12px;font-size:25px;box-shadow:0 0 24px #ed343444}
+nav{display:flex;gap:25px;font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#c4c5ca}nav a:hover{color:#ff5757}
+.copy{border:1px solid #ed343477;background:#211215;color:white;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:900}.copy small{display:block;color:#ff7777;font-size:9px;letter-spacing:1.5px;margin-bottom:4px}.copy span{font-size:14px}
+.menu{display:none;color:white;background:none;border:0;font-size:25px}
+.hero{margin:32px 0 18px;min-height:590px;position:relative;overflow:hidden;display:flex;align-items:center;padding:clamp(28px,7vw,78px);border:1px solid #ffffff22;border-radius:18px;background:radial-gradient(ellipse at 82% 50%,#7d171d88,transparent 38%),linear-gradient(115deg,#17191e,#0e0f13 65%,#261014)}
+.hero:before{content:"";position:absolute;right:7%;top:13%;width:360px;height:360px;border:1px solid #ed343455;transform:rotate(45deg);box-shadow:0 0 0 30px #ed34330b,0 0 0 65px #ed343308}
+.hero:after{content:"⚔";position:absolute;right:9%;top:50%;transform:translateY(-50%) rotate(-15deg);font-size:clamp(150px,24vw,270px);color:#ed34342b;text-shadow:0 0 65px #ed343455}
+.hero-content{position:relative;z-index:1;max-width:670px}.eyebrow{color:#ff6666;font-size:11px;font-weight:1000;letter-spacing:4px;text-transform:uppercase}
+h1{font-size:clamp(54px,9vw,96px);line-height:.9;letter-spacing:-4px;text-transform:uppercase;margin:22px 0}h1 span{color:var(--red);text-shadow:0 0 35px #ed343455}
+.hero p{max-width:540px;color:#c2c3c8;font-size:17px;line-height:1.7}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:16px 22px;background:var(--red);border:1px solid var(--red);color:white;border-radius:8px;font-size:12px;font-weight:1000;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s}.btn:hover{background:#c9272c;transform:translateY(-3px)}.btn.alt{background:#ffffff08;border-color:#ffffff35}
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-bottom:70px}.stat{padding:21px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat small{color:var(--muted);font-size:10px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.stat strong{display:block;margin-top:9px;font-size:22px}.dot{display:inline-block;width:8px;height:8px;background:#777;border-radius:50%;margin-right:8px}
+section.content{margin:76px 0}.kicker{color:#ff5c5c;font-size:10px;font-weight:1000;letter-spacing:3px;text-transform:uppercase}h2{font-size:clamp(30px,5vw,48px);text-transform:uppercase;letter-spacing:-1px;margin:10px 0 25px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{min-height:190px;padding:26px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#191b20,#101115)}.icon{font-size:30px}.card h3{font-size:16px;text-transform:uppercase;margin:17px 0 8px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rule{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:7px;padding:18px;color:#d1d1d5;font-size:14px;line-height:1.5}.rule b{color:#ff6565;margin-right:10px}
+.join{padding:clamp(26px,5vw,48px);border:1px solid #ed343455;border-radius:14px;background:linear-gradient(110deg,#291215,#15161b);display:flex;align-items:center;justify-content:space-between;gap:20px}.join h2{margin:9px 0;font-size:clamp(27px,4vw,40px)}.join p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:30px 0 42px;text-align:center;color:#777b84;font-size:12px;margin-top:75px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f5f5f5;color:#111;padding:12px 18px;border-radius:7px;font-size:12px;font-weight:1000;z-index:20;transition:.2s}#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){header{height:72px}.brand{font-size:17px}.logo{width:39px;height:39px}.menu{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;padding:20px;background:#15161b;border-bottom:1px solid var(--line);flex-direction:column}nav.open{display:flex}.copy{padding:8px 10px}.copy small{font-size:8px}.copy span{font-size:12px}.hero{min-height:570px;padding:30px 24px;margin-top:20px}.hero:after{right:0;top:78%;font-size:165px}.hero h1{letter-spacing:-2px}.stats{grid-template-columns:1fr;margin-bottom:55px}.cards{grid-template-columns:1fr}.rules{grid-template-columns:1fr}.join{display:block}.join .btn{margin-top:22px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="#"><span class="logo">⚔</span><span>KYМCRAFT</span></a>
+  <nav id="nav"><a href="#about">Сервер</a><a href="#features">Можливості</a><a href="#rules">Правила</a><a href="#join">Як грати</a></nav>
+  <button class="copy" id="copyTop"><small>СКОПІЮВАТИ IP</small><span>KymCraft.top　▢</span></button>
+  <button class="menu" id="menu" aria-label="Меню">☰</button>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Український Minecraft-проєкт</div>
+      <h1>Kym<span>Craft</span></h1>
+      <p>Гріферський сервер, де кожен сам створює свою історію. Заходь у світ, збирай ресурси, ризикуй та випробовуй свої сили.</p>
+      <div class="actions"><button class="btn" id="copyHero">Приєднатися до гри ↗</button><a class="btn alt" href="#about">Про сервер</a></div>
+    </div>
+  </section>
+  <div class="stats">
+    <div class="stat"><small>Статус сервера</small><strong><span class="dot" id="dot"></span><span id="status">Перевіряємо…</span></strong></div>
+    <div class="stat"><small>Гравців онлайн</small><strong id="players">—</strong></div>
+    <div class="stat"><small>Адреса сервера</small><strong style="font-size:19px">KymCraft.top</strong></div>
+  </div>
+  <section class="content" id="about">
+    <div class="kicker">Ласкаво просимо до KymCraft</div><h2>Тут починається твоя історія</h2>
+    <div class="cards" id="features">
+      <article class="card"><div class="icon">☠️</div><h3>Гріферський режим</h3><p>Тільки гріферство. Досліджуй світ, знаходь ресурси та будь готовий до несподіванок.</p></article>
+      <article class="card"><div class="icon">⛏️</div><h3>Виживай і розвивайся</h3><p>Збирай матеріали, облаштовуй базу та шукай власний шлях до успіху.</p></article>
+      <article class="card"><div class="icon">🔥</div><h3>Грай із друзями</h3><p>Створюй команди, плануй пригоди та ставай частиною спільноти KymCraft.</p></article>
+    </div>
+  </section>
+  <section class="content" id="rules">
+    <div class="kicker">Перед початком гри</div><h2>Правила сервера</h2>
+    <div class="rules">
+      <div class="rule"><b>01</b> Не використовуй чити та сторонні програми для нечесної переваги.</div>
+      <div class="rule"><b>02</b> Не намагайся ламати сервер або заважати його роботі.</div>
+      <div class="rule"><b>03</b> Не допускай погроз, переслідування та образ у чаті.</div>
+      <div class="rule"><b>04</b> Дотримуйся оголошень адміністрації та оновлень проєкту.</div>
+    </div>
+  </section>
+  <section class="content" id="join">
+    <div class="join"><div><div class="kicker">Твій наступний крок</div><h2>Заходь на KymCraft</h2><p>Скопіюй адресу та додай сервер у Minecraft.</p></div><button class="btn" id="copyBottom">Скопіювати IP</button></div>
+  </section>
+</main>
+<footer class="wrap">© <span id="year"></span> KymCraft. Не пов'язано з Mojang або Microsoft.</footer>
+<div id="toast">IP СКОПІЙОВАНО</div>
+<script>
+const SERVER_IP="KymCraft.top";
+document.getElementById("year").textContent=new Date().getFullYear();
+const toast=document.getElementById("toast");
+async function copyIP(){try{await navigator.clipboard.writeText(SERVER_IP);toast.textContent="IP СКОПІЙОВАНО";}catch{toast.textContent="IP: "+SERVER_IP;}toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),1800);}
+["copyTop","copyHero","copyBottom"].forEach(id=>document.getElementById(id).addEventListener("click",copyIP));
+document.getElementById("menu").addEventListener("click",()=>document.getElementById("nav").classList.toggle("open"));
+async function loadStatus(){try{const r=await fetch("https://api.mcsrvstat.us/3/"+encodeURIComponent(SERVER_IP));const d=await r.json();if(d.online){document.getElementById("status").textContent="Онлайн";document.getElementById("dot").style.background="#35db83";document.getElementById("players").textContent=d.players?d.players.online+" / "+d.players.max:"Онлайн";}else{document.getElementById("status").textContent="Офлайн";document.getElementById("dot").style.background="#ed3434";document.getElementById("players").textContent="0";}}catch{document.getElementById("status").textContent="Недоступно";document.getElementById("players").textContent="—";}}
+loadStatus();setInterval(loadStatus,60000);
+</script>
+</body>
+</html>
